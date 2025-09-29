@@ -1,0 +1,10 @@
+docker run -it --device=/dev/kfd --device=/dev/dri --security-opt seccomp=unconfined --group-add video rocm/rocm-terminal
+
+cd /tmp && \
+  git clone https://github.com/ROCm/rocm_bandwidth_test.git && \
+  cd rocm_bandwidth_test && \
+  cmake -DCMAKE_MODULE_PATH="$(pwd)/cmake_modules" -DCMAKE_PREFIX_PATH="/opt/rocm/" && \
+  make -j4 && \
+  sudo make install
+
+sudo rocm-bandwidth-test
